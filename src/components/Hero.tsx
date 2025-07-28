@@ -40,7 +40,7 @@ const Hero = () => {
           <div className="relative">
             <div className="w-32 h-32 rounded-full bg-gradient-to-r from-primary to-primary-glow p-1 shadow-glow">
               <img
-                src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop&crop=face"
+                src="https://i.postimg.cc/MG7zyG4V/photo-web.jpg"
                 alt="Devashish"
                 className="w-full h-full rounded-full object-cover"
               />
