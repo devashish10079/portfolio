@@ -61,7 +61,7 @@ const Hero = () => {
 
         {/* Typing Animation */}
         <div className="text-lg md:text-xl text-foreground mb-8 h-16 flex items-center justify-center">
-          <span className="typing-animation">
+          <span>
             {displayedText}
           </span>
         </div>
