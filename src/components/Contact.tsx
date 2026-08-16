@@ -66,19 +66,19 @@ const Contact = () => {
     
     try {
       // Initialize EmailJS with your public key
-      emailjs.init('YOUR_PUBLIC_KEY');
+      emailjs.init('qphtsBY6WqbyO85vD');
       
       // Send email using EmailJS
       await emailjs.send(
-        'YOUR_SERVICE_ID',
-        'YOUR_TEMPLATE_ID',
-        {
-          from_name: formData.name,
-          from_email: formData.email,
-          message: formData.message,
-          to_email: 'devashish10079@gmail.com'
-        }
-      );
+  'service_gwhuxza',
+  'template_8sh2dwm',
+  {
+    from_name: formData.name,
+    from_email: formData.email,
+    message: formData.message,
+    to_email: 'devashish10079@gmail.com'
+  }
+  );
       
       // Show success toast
       toast({
