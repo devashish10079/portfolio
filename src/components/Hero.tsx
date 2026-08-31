@@ -5,8 +5,8 @@ import heroImage from '@/assets/hero-bg.jpg';
 
 const Hero = () => {
   const [displayedText, setDisplayedText] = useState('');
-  const fullText = 'College Freshman Excited About AI & ML | Building Skills for the Future of Tech';
-  
+  const fullText = 'Full-Stack Developer · AI/ML Learner · DSA & Competitive Programming';
+
   useEffect(() => {
     let index = 0;
     const interval = setInterval(() => {
@@ -17,7 +17,7 @@ const Hero = () => {
         clearInterval(interval);
       }
     }, 50);
-    
+
     return () => clearInterval(interval);
   }, []);
 
@@ -25,14 +25,16 @@ const Hero = () => {
     document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
   };
 
+  const stack = ['Next.js', 'TypeScript', 'React', 'Node.js', 'Supabase', 'PostgreSQL', 'Android'];
+
   return (
     <section id="home" className="min-h-screen hero-gradient flex items-center justify-center relative overflow-hidden">
       {/* Background Image */}
-      <div 
+      <div
         className="absolute inset-0 opacity-20 bg-cover bg-center bg-no-repeat"
         style={{ backgroundImage: `url(${heroImage})` }}
       />
-      
+
       {/* Content */}
       <div className="container mx-auto px-6 text-center z-10 fade-in visible">
         {/* Profile Picture */}
@@ -41,8 +43,9 @@ const Hero = () => {
             <div className="w-32 h-32 rounded-full bg-gradient-to-r from-primary to-primary-glow p-1 shadow-glow">
               <img
                 src="https://i.postimg.cc/MG7zyG4V/photo-web.jpg"
-                alt="Devashish"
+                alt="Devashish, B.Tech AI & ML student and full-stack developer"
                 className="w-full h-full rounded-full object-cover"
+                loading="eager"
               />
             </div>
             <div className="absolute -bottom-2 -right-2 w-8 h-8 bg-primary rounded-full flex items-center justify-center">
@@ -52,57 +55,83 @@ const Hero = () => {
         </div>
 
         {/* Name and Title */}
-        <h1 className="text-5xl md:text-7xl font-bold mb-4 text-gradient">
-          Devashish
+        <h1 className="text-5xl md:text-7xl font-bold mb-4 text-gradient tracking-tight">
+          DEVASHISH
         </h1>
-        <h2 className="text-xl md:text-2xl text-muted-foreground mb-6">
-          AI & ML Engineering Undergraduate
+        <h2 className="text-lg md:text-2xl text-muted-foreground mb-6 max-w-3xl mx-auto">
+          B.Tech Artificial Intelligence &amp; Machine Learning student building full-stack web
+          and Android applications
         </h2>
 
         {/* Typing Animation */}
-        <div className="text-lg md:text-xl text-foreground mb-8 h-16 flex items-center justify-center">
-          <span>
-            {displayedText}
-          </span>
+        <div className="text-base md:text-xl text-foreground mb-8 min-h-[3.5rem] flex items-center justify-center px-2">
+          <span>{displayedText}</span>
+        </div>
+
+        {/* Tech badges */}
+        <div className="flex flex-wrap justify-center gap-2 mb-10 max-w-2xl mx-auto">
+          {stack.map((tech) => (
+            <span key={tech} className="skill-badge text-xs md:text-sm">
+              {tech}
+            </span>
+          ))}
         </div>
 
         {/* Social Links */}
         <div className="flex justify-center gap-4 mb-12">
-          <Button
-            variant="outline"
-            size="icon"
-            className="w-12 h-12 rounded-full border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-110"
-            onClick={() => window.open('https://github.com/devashish10079', '_blank')}
+          <a href="https://github.com/devashish10079" target="_blank" rel="noopener noreferrer" aria-label="GitHub profile">
+            <Button
+              variant="outline"
+              size="icon"
+              className="w-12 h-12 rounded-full border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-110"
+            >
+              <Github className="w-5 h-5" />
+            </Button>
+          </a>
+          <a
+            href="https://linkedin.com/in/devashish-kumar-0a8295253/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile"
           >
-            <Github className="w-5 h-5" />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            className="w-12 h-12 rounded-full border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-110"
-            onClick={() => window.open('https://linkedin.com/in/devashish-kumar-0a8295253', '_blank')}
-          >
-            <Linkedin className="w-5 h-5" />
-          </Button>
-          <Button
-            variant="outline"
-            size="icon"
-            className="w-12 h-12 rounded-full border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-110"
-            onClick={() => window.open('mailto:devashish10079@gmail.com')}
-          >
-            <Mail className="w-5 h-5" />
-          </Button>
+            <Button
+              variant="outline"
+              size="icon"
+              className="w-12 h-12 rounded-full border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-110"
+            >
+              <Linkedin className="w-5 h-5" />
+            </Button>
+          </a>
+          <a href="mailto:devashish2024@gmail.com" aria-label="Send an email">
+            <Button
+              variant="outline"
+              size="icon"
+              className="w-12 h-12 rounded-full border-primary text-primary hover:bg-primary hover:text-primary-foreground transition-all duration-300 hover:scale-110"
+            >
+              <Mail className="w-5 h-5" />
+            </Button>
+          </a>
         </div>
 
-        {/* CTA Button */}
-        <Button
-          size="lg"
-          className="bg-primary hover:bg-primary-glow text-primary-foreground font-medium px-8 py-3 rounded-full shadow-glow hover:shadow-neon transition-all duration-300 hover:scale-105"
-          onClick={() => scrollToSection('about')}
-        >
-          Explore My Journey
-          <ArrowDown className="ml-2 w-4 h-4 animate-bounce" />
-        </Button>
+        {/* CTA Buttons */}
+        <div className="flex flex-col sm:flex-row justify-center gap-4">
+          <Button
+            size="lg"
+            className="bg-primary hover:bg-primary-glow text-primary-foreground font-medium px-8 py-3 rounded-full shadow-glow hover:shadow-neon transition-all duration-300 hover:scale-105"
+            onClick={() => scrollToSection('projects')}
+          >
+            View Projects
+            <ArrowDown className="ml-2 w-4 h-4" />
+          </Button>
+          <Button
+            size="lg"
+            variant="outline"
+            className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-medium px-8 py-3 rounded-full transition-all duration-300"
+            onClick={() => scrollToSection('contact')}
+          >
+            Get in Touch
+          </Button>
+        </div>
       </div>
 
       {/* Scroll Indicator */}
