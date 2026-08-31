@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { Brain, Heart, Lightbulb, Target, GraduationCap, Code } from 'lucide-react';
+import { Brain, Code, Smartphone, Database, GraduationCap, Award, Binary } from 'lucide-react';
 import { Card, CardContent } from '@/components/ui/card';
 
 const About = () => {
@@ -26,24 +26,24 @@ const About = () => {
   const highlights = [
     {
       icon: Brain,
-      title: "AI Enthusiast",
-      description: "Passionate about artificial intelligence and machine learning technologies"
+      title: 'AI & ML Student',
+      description: 'B.Tech in Artificial Intelligence & Machine Learning',
     },
     {
-      icon: Target,
-      title: "Goal-Oriented",
-      description: "Focused on building innovative tech solutions that make a real impact"
+      icon: Code,
+      title: 'Full-Stack Builder',
+      description: 'React, Next.js, TypeScript, Node.js, Express.js',
     },
     {
-      icon: Lightbulb,
-      title: "Creative Thinker",
-      description: "Love exploring new ideas and pushing the boundaries of what's possible"
+      icon: Smartphone,
+      title: 'Android Development',
+      description: 'Android apps with Kotlin and Jetpack Compose',
     },
     {
-      icon: Heart,
-      title: "Naturally Curious",
-      description: "Always eager to learn, grow, and embrace fresh experiences"
-    }
+      icon: Binary,
+      title: 'DSA & CP',
+      description: 'C++ problem solving on CodeChef and Codeforces',
+    },
   ];
 
   return (
@@ -52,11 +52,10 @@ const About = () => {
         <div className="max-w-6xl mx-auto">
           {/* Section Header */}
           <div className="text-center mb-16 fade-in">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-professional">
-              About Me
-            </h2>
+            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-professional">About Me</h2>
+            <div className="w-20 h-1 bg-gradient-to-r from-primary to-primary-glow mx-auto mb-8"></div>
             <p className="text-muted-foreground max-w-2xl mx-auto">
-              Passionate about AI, driven by curiosity, and always eager to learn
+              AI/ML student, full-stack developer, and continuous learner
             </p>
           </div>
 
@@ -64,81 +63,93 @@ const About = () => {
             {/* Bio and Highlights */}
             <div className="space-y-6 fade-in">
               <Card className="card-glow">
-                <CardContent className="p-8">
-                  <p className="text-lg leading-relaxed mb-4">
-                    I'm Devashish, a college freshman at Mirai School of Technology, currently pursuing a degree in 
-                    Artificial Intelligence and Machine Learning. I'm deeply passionate about building innovative 
-                    tech solutions that make people's lives easier.
+                <CardContent className="p-6 md:p-8">
+                  <p className="text-base md:text-lg leading-relaxed mb-4">
+                    I'm Devashish, a 2nd-year B.Tech student in Artificial Intelligence &amp;
+                    Machine Learning at Mirai School of Technology. My focus is on AI/ML and
+                    software development, and I spend most of my time building full-stack web and
+                    Android applications.
                   </p>
-                  <p className="text-lg leading-relaxed">
-                    Naturally curious and driven, I thrive on exploring new ideas, learning continuously, 
-                    and embracing fresh experiences that challenge and grow me.
+                  <p className="text-base md:text-lg leading-relaxed mb-4">
+                    I work with modern technologies including React, Next.js, TypeScript, Node.js,
+                    Supabase, PostgreSQL, MongoDB and Jetpack Compose, and I practice Data
+                    Structures &amp; Algorithms and competitive programming in C++ alongside my
+                    project work.
+                  </p>
+                  <p className="text-base md:text-lg leading-relaxed">
+                    I continuously document my technical learning journey — this portfolio is part
+                    of that process.
                   </p>
                 </CardContent>
               </Card>
-              
-              <div className="grid grid-cols-2 gap-4">
+
+              <div className="grid sm:grid-cols-2 gap-4">
                 {highlights.map((highlight, index) => (
                   <Card key={index} className="card-glow group">
-                    <CardContent className="p-4 text-center">
-                      <highlight.icon className="w-8 h-8 text-primary mx-auto mb-2" />
-                      <h3 className="font-semibold text-sm">{highlight.title}</h3>
+                    <CardContent className="p-4">
+                      <highlight.icon className="w-7 h-7 text-primary mb-2" />
+                      <h3 className="font-semibold text-sm mb-1">{highlight.title}</h3>
+                      <p className="text-xs text-muted-foreground leading-relaxed">
+                        {highlight.description}
+                      </p>
                     </CardContent>
                   </Card>
                 ))}
               </div>
             </div>
 
-            {/* Current Focus and Education */}
-            <div className="space-y-6 fade-in">
+            {/* Education, focus and certification */}
+            <div className="space-y-6 fade-in" id="education">
               <Card className="card-glow">
                 <CardContent className="p-6">
-                  <h3 className="text-xl font-semibold mb-4 text-primary">Current Focus</h3>
-                  <ul className="space-y-3">
-                    <li className="flex items-center gap-3">
-                      <GraduationCap className="w-5 h-5 text-primary" />
-                      <span>B.Tech in AI & ML at Mirai School of Technology</span>
-                    </li>
-                    <li className="flex items-center gap-3">
-                      <Brain className="w-5 h-5 text-primary" />
-                      <span>Exploring AI tools and prompt engineering</span>
-                    </li>
-                    <li className="flex items-center gap-3">
-                      <Code className="w-5 h-5 text-primary" />
-                      <span>Learning C++ and mathematics for CS</span>
-                    </li>
-                  </ul>
-                </CardContent>
-              </Card>
-              
-              <Card className="card-glow">
-                <CardContent className="p-6">
-                  <h3 className="text-xl font-semibold mb-4 text-primary">Education</h3>
-                  <div className="space-y-4">
-                    <div>
-                      <h4 className="font-semibold">B.Tech in AI & ML</h4>
-                      <p className="text-sm text-muted-foreground">Mirai School of Technology • 2025-2029</p>
-                    </div>
-                    <div>
-                      <h4 className="font-semibold">Class 12 - Science (PCM)</h4>
-                      <p className="text-sm text-muted-foreground">Hellens School, CBSE • 2022-2024</p>
-                    </div>
-                    <div>
-                      <h4 className="font-semibold">Class 10</h4>
-                      <p className="text-sm text-muted-foreground">Oak Grove School, CBSE • 2014-2022</p>
+                  <h3 className="text-xl font-semibold mb-4 text-primary flex items-center gap-2">
+                    <GraduationCap className="w-5 h-5" />
+                    Education
+                  </h3>
+                  <div>
+                    <h4 className="font-semibold">
+                      B.Tech in Artificial Intelligence &amp; Machine Learning
+                    </h4>
+                    <p className="text-sm text-muted-foreground">Mirai School of Technology</p>
+                    <div className="flex flex-wrap gap-2 mt-3">
+                      <span className="skill-badge text-xs">2nd Year</span>
+                      <span className="skill-badge text-xs">CGPA: 8.4/10</span>
                     </div>
                   </div>
                 </CardContent>
               </Card>
 
               <Card className="card-glow">
-                <CardContent className="p-6 text-center">
-                  <div className="flex items-center justify-center gap-3">
-                    <div className="w-3 h-3 bg-primary rounded-full animate-pulse"></div>
-                    <span className="text-lg font-medium text-primary">
-                      Open for Internships
-                    </span>
-                  </div>
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-semibold mb-4 text-primary flex items-center gap-2">
+                    <Award className="w-5 h-5" />
+                    Certification
+                  </h3>
+                  <h4 className="font-semibold">Foundations: Data, Data, Everywhere</h4>
+                  <p className="text-sm text-muted-foreground">Google / Coursera</p>
+                </CardContent>
+              </Card>
+
+              <Card className="card-glow">
+                <CardContent className="p-6">
+                  <h3 className="text-xl font-semibold mb-4 text-primary flex items-center gap-2">
+                    <Database className="w-5 h-5" />
+                    Current Focus
+                  </h3>
+                  <ul className="space-y-3 text-sm md:text-base">
+                    <li className="flex items-start gap-3">
+                      <Brain className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                      <span>Learning AI/ML fundamentals</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <Code className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                      <span>Building full-stack applications with Next.js and Supabase</span>
+                    </li>
+                    <li className="flex items-start gap-3">
+                      <Binary className="w-5 h-5 text-primary shrink-0 mt-0.5" />
+                      <span>Practicing DSA and contest programming in C++</span>
+                    </li>
+                  </ul>
                 </CardContent>
               </Card>
             </div>
