@@ -5,9 +5,13 @@ import heroImage from '@/assets/hero-bg.jpg';
 
 const Hero = () => {
   const [displayedText, setDisplayedText] = useState('');
-  const fullText = 'Full-Stack Developer · AI/ML Learner · DSA & Competitive Programming';
+  const fullText = 'Web Developer · AI/ML Student · Open to Project Collaboration';
 
   useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setDisplayedText(fullText);
+      return;
+    }
     let index = 0;
     const interval = setInterval(() => {
       if (index < fullText.length) {
@@ -102,7 +106,7 @@ const Hero = () => {
               <Linkedin className="w-5 h-5" />
             </Button>
           </a>
-          <a href="mailto:devashish2024@gmail.com" aria-label="Send an email">
+          <a href="mailto:devashish10079@gmail.com" aria-label="Send an email">
             <Button
               variant="outline"
               size="icon"
@@ -129,7 +133,7 @@ const Hero = () => {
             className="border-primary text-primary hover:bg-primary hover:text-primary-foreground font-medium px-8 py-3 rounded-full transition-all duration-300"
             onClick={() => scrollToSection('contact')}
           >
-            Get in Touch
+            Discuss a Project
           </Button>
         </div>
       </div>
