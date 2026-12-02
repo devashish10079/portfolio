@@ -107,20 +107,21 @@ const Projects = () => {
     links.length > 0 && (
       <div className="flex flex-wrap gap-3 pt-2">
         {links.map((link) => (
-          <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">
-            <Button
+          <Button key={link.url}
+              asChild
               variant="outline"
               size="sm"
               className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
             >
+              <a href={link.url} target="_blank" rel="noopener noreferrer">
               {link.type === 'github' ? (
                 <Github className="w-4 h-4 mr-2" />
               ) : (
                 <ExternalLink className="w-4 h-4 mr-2" />
               )}
               {link.label}
+              </a>
             </Button>
-          </a>
         ))}
       </div>
     );
@@ -175,6 +176,13 @@ const Projects = () => {
                   ))}
                 </div>
 
+                <div className="grid md:grid-cols-3 gap-4">
+                  {[
+                    ['Problem', 'Truck owners and drivers need a shared view of trips, fleet assignments, expenses and location updates.'],
+                    ['Approach', 'An owner-facing web interface and Android driver application, with role-specific data access through Supabase and PostgreSQL.'],
+                    ['Evidence & status', 'Personal project; production usage, performance metrics and commercial outcomes have not been published.'],
+                  ].map(([heading, copy]) => <div key={heading} className="rounded-lg border p-4 bg-background"><h4 className="font-semibold mb-2">{heading}</h4><p className="text-sm text-muted-foreground">{copy}</p></div>)}
+                </div>
                 <div>
                   <h4 className="font-semibold text-foreground mb-3">Key Contributions</h4>
                   <ul className="space-y-2">
@@ -222,6 +230,11 @@ const Projects = () => {
                     <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
                       {project.summary}
                     </p>
+                    <div className="rounded-lg border p-3 text-sm space-y-2">
+                      <p><strong>Problem: </strong>{project.title === 'AI Journey' ? 'Organize and present ongoing technical learning.' : 'Manage store records with structured, persistent workflows.'}</p>
+                      <p><strong>Approach: </strong>{project.title === 'AI Journey' ? 'Reusable responsive React components.' : 'MVC routes, database models and server-rendered views.'}</p>
+                      <p className="text-muted-foreground">Personal project; no measured business outcome published.</p>
+                    </div>
                     <ul className="space-y-2">
                       {project.features.map((feature) => (
                         <li key={feature} className="flex gap-3 text-sm text-muted-foreground">
