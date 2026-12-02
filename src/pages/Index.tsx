@@ -1,23 +1,31 @@
-import Navigation from '@/components/Navigation';
-import Hero from '@/components/Hero';
+import {useEffect,useRef,useState} from 'react';
 import About from '@/components/About';
 import Skills from '@/components/Skills';
 import Projects from '@/components/Projects';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
+import './cinematic.css';
 
-const Index = () => {
-  return (
-    <div className="min-h-screen bg-background">
-      <Navigation />
-      <Hero />
-      <About />
-      <Skills />
-      <Projects />
-      <Contact />
-      <Footer />
-    </div>
-  );
-};
-
-export default Index;
+const work=[
+{title:'TruckMate',type:'Logistics platform',detail:'Trip, expense, fleet and GPS tracking workflows for truck owners and drivers.',icon:'◈'},
+{title:'Mobile Store Management System',type:'Full-stack application',detail:'Express, MongoDB and EJS store management with CRUD workflows.',icon:'▱'},
+{title:'AI Journey',type:'AI/ML learning platform',detail:'A React and TypeScript platform documenting my AI/ML learning journey.',icon:'◎'},
+{title:'DSA & Competitive Programming',type:'Learning journey',detail:'C++ algorithms, problem solving and contest practice.',icon:'⌘'}
+];
+function Scene(){
+ const canvas=useRef<HTMLCanvasElement>(null);
+ useEffect(()=>{const c=canvas.current;if(!c)return;const g=c.getContext('2d');if(!g)return;let frame=0;let mx=0,my=0;const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const move=(e:PointerEvent)=>{mx=e.clientX/window.innerWidth-.5;my=e.clientY/window.innerHeight-.5};window.addEventListener('pointermove',move);
+ let seed=42;const rnd=()=>{seed=(seed*1664525+1013904223)>>>0;return seed/4294967296};const petals=Array.from({length:750},()=>({x:(rnd()-.5)*2,y:rnd(),z:(rnd()-.5)*2,r:rnd()}));
+ const draw=(time:number)=>{const w=c.clientWidth,h=c.clientHeight,d=Math.min(devicePixelRatio,2);if(c.width!==Math.round(w*d)||c.height!==Math.round(h*d)){c.width=Math.round(w*d);c.height=Math.round(h*d)}g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);const t=reduced?0:time*.0005;const s=Math.min(w,h)*.32;const angle=t*.25+(reduced?0:mx*.5);const project=(x:number,y:number,z:number)=>{const X=x*Math.cos(angle)-z*Math.sin(angle),Z=x*Math.sin(angle)+z*Math.cos(angle);const p=4/(4+Z);return [w*.5+X*s*p,h*.62-y*s*p+(reduced?0:Math.sin(t)*8+my*12)]};const line=(a:number[],b:number[],color:string,width:number)=>{const A=project(a[0],a[1],a[2]),B=project(b[0],b[1],b[2]);g.beginPath();g.moveTo(A[0],A[1]);g.lineTo(B[0],B[1]);g.strokeStyle=color;g.lineWidth=width;g.stroke()};
+ const glow=g.createRadialGradient(w/2,h/2,0,w/2,h/2,s*1.65);glow.addColorStop(0,'#b354252d');glow.addColorStop(1,'#b3542500');g.fillStyle=glow;g.fillRect(0,0,w,h);
+ for(const x of [-1.05,1.05])for(const z of [-.65,.65]){line([x,-.6,z],[x,1.7,z],'#ffb38b99',1.2);line([x,-.6,z],[-x,-.6,z],'#ffb38b55',1);line([x,1.7,z],[-x,1.7,z],'#ffb38b99',1);line([x,1.7,z],[x,1.7,-z],'#ffb38b99',1);line([x,-.6,z],[x,-.6,-z],'#ffb38b55',1)}
+ line([0,-.55,0],[-.12,.22,0],'#78503b',14);line([-.12,.22,0],[.09,.95,.1],'#a36c4d',8);
+ for(let i=0;i<9;i++){const a=i*2.4;line([-.07,.22+i*.065,0],[Math.cos(a)*.82,.75+i*.07,Math.sin(a)*.55],'#976044',3)}
+ for(const p of petals){const x=p.x*.95,z=p.z*.65;const y=.65+p.y*.92-(x*x+z*z)*.35;const [px,py]=project(x,y,z);g.fillStyle=p.r>.6?'#ffd1b6':p.r>.25?'#f99d80':'#b75842';g.beginPath();g.arc(px,py,1.1+p.r*2.2,0,Math.PI*2);g.fill()}
+ g.beginPath();for(let i=0;i<=120;i++){const a=i/120*Math.PI*2;const [x,y]=project(Math.cos(a)*1.5,.1+Math.sin(a)*.36,Math.sin(a)*1.1);if(i===0)g.moveTo(x,y);else g.lineTo(x,y)}g.strokeStyle='#ffb18c';g.shadowColor='#ff8550';g.shadowBlur=14;g.stroke();g.shadowBlur=0;if(!reduced)frame=requestAnimationFrame(draw)};frame=requestAnimationFrame(draw);return()=>{cancelAnimationFrame(frame);window.removeEventListener('pointermove',move)}},[]);
+ return <canvas ref={canvas} className="cin-scene" aria-label="Animated projected 3D cherry blossom sculpture"/>;
+}
+function Cursor(){const ref=useRef<HTMLDivElement>(null);useEffect(()=>{if(!matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches)return;let x=-100,y=-100,a=x,b=y,f=0;const move=(e:PointerEvent)=>{x=e.clientX;y=e.clientY;ref.current?.classList.toggle('hot',e.target instanceof Element&&!!e.target.closest('a,button'))};const loop=()=>{a+=(x-a)*.18;b+=(y-b)*.18;if(ref.current)ref.current.style.transform='translate3d('+a+'px,'+b+'px,0)';f=requestAnimationFrame(loop)};window.addEventListener('pointermove',move);f=requestAnimationFrame(loop);return()=>{cancelAnimationFrame(f);window.removeEventListener('pointermove',move)}},[]);return <div ref={ref} className="cin-cursor" aria-hidden="true"/>}
+function Chat({close}:{close:()=>void}){const [q,setQ]=useState('');const [messages,setMessages]=useState<{q:string,a:string}[]>([]);const [sound,setSound]=useState(false);const eye=useRef<HTMLSpanElement>(null);useEffect(()=>{const move=(e:PointerEvent)=>{const r=eye.current?.getBoundingClientRect();if(r)eye.current?.style.setProperty('--look',Math.max(-4,Math.min(4,(e.clientX-r.x-r.width/2)/60))+'px')};window.addEventListener('pointermove',move);return()=>{window.removeEventListener('pointermove',move);window.speechSynthesis?.cancel()}},[]);const ask=(input:string)=>{if(!input.trim())return;const t=input.toLowerCase();const found=work.find(p=>t.includes(p.title.toLowerCase())||(p.title==='TruckMate'&&t.includes('truck')));const a=found?found.detail:/project|work/.test(t)?work.map(p=>p.title+': '+p.detail).join(' '):/skill|stack|tech/.test(t)?'Next.js, TypeScript, React, Node.js, Supabase, PostgreSQL and Android.':/contact|github/.test(t)?'Visit the Contact section or github.com/devashish10079.':/study|education|about/.test(t)?'Devashish is a B.Tech Artificial Intelligence & Machine Learning student building full-stack web and Android applications.':'I only answer from published portfolio information. Try asking about projects, skills, education or contact.';setMessages(m=>[...m,{q:input,a}]);setQ('');if(sound&&'speechSynthesis'in window){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(a))}};return <aside className="cin-chat" aria-label="Portfolio assistant"><header><span ref={eye} className="cin-eyes"> <i/><i/></span><div><strong>Dev AI</strong><small>Answers from this portfolio · local demo</small></div><button onClick={()=>{setSound(!sound);speechSynthesis?.cancel()}}>{sound?'Sound on':'Sound off'}</button><button aria-label="Close chat" onClick={close}>×</button></header><div className="cin-messages" aria-live="polite"><p>Hi! Explore my projects, skills and learning journey.</p>{messages.map((m,i)=><div key={i}><p className="cin-question">{m.q}</p><p>{m.a}</p></div>)}</div><div className="cin-prompts">{['Tell me about TruckMate','What are your skills?','How can I contact you?'].map(s=><button key={s} onClick={()=>ask(s)}>{s}</button>)}</div><form onSubmit={e=>{e.preventDefault();ask(q)}}><input aria-label="Ask Dev AI" value={q} onChange={e=>setQ(e.target.value)} placeholder="Ask about my work…"/><button type="submit" aria-label="Send">↗</button></form></aside>}
+export default function Index(){const [chat,setChat]=useState(false);const [active,setActive]=useState(0);const start=useRef(0);const step=(n:number)=>setActive(i=>(i+n+work.length)%work.length);return <div className="cinematic min-h-screen bg-background"><Cursor/><nav className="cin-nav"><a href="#home">✦ devashish.codes</a><div><a href="#projects">Work</a><a href="#about">About</a><a href="#skills">Skills</a></div><a className="cin-primary" href="#contact">Contact ↗</a></nav><main><section id="home" className="cin-hero"><div><span className="cin-kicker">01 / 04 — BUILDING & LEARNING</span><h1>Devashish</h1><h2>AI / ML & Full-stack Developer ↗</h2><p>B.Tech Artificial Intelligence & Machine Learning student building full-stack web and Android applications.</p><div className="cin-actions"><a className="cin-primary" href="#projects">View projects →</a><button onClick={()=>setChat(true)}>Talk to my AI</button></div><div className="cin-social"><a href="https://github.com/devashish10079">GitHub ↗</a><a href="https://linkedin.com/in/devashish-kumar-0a8295253/">LinkedIn ↗</a></div></div><Scene/></section><section className="cin-work" aria-label="Selected work"><h2>— Selected Work</h2><div className="cin-carousel" onPointerDown={e=>{start.current=e.clientX}} onPointerUp={e=>{if(Math.abs(e.clientX-start.current)>45)step(e.clientX<start.current?1:-1)}}><button aria-label="Previous project" onClick={()=>step(-1)}>‹</button><div className="cin-cards">{work.map((_,i)=>{const p=work[(active+i)%work.length];return <button key={p.title} className={'cin-project '+(i===0?'featured':'')} onClick={()=>{if(i===0)document.getElementById('projects')?.scrollIntoView();else setActive((active+i)%work.length)}}><span className="cin-art" aria-hidden="true">{p.icon}</span><strong>{p.title}</strong><small>{p.type}</small><span>↗</span></button>})}</div><button aria-label="Next project" onClick={()=>step(1)}>›</button></div><div className="cin-dots">{work.map((p,i)=><button aria-label={'Show '+p.title} aria-pressed={i===active} key={p.title} onClick={()=>setActive(i)}/>)}</div></section><Projects/><About/><Skills/><Contact/></main><Footer/>{chat?<Chat close={()=>setChat(false)}/>:<button className="cin-launch cin-primary" onClick={()=>setChat(true)}>◉ Ask Dev AI</button>}</div>}
