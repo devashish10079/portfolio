@@ -10,6 +10,7 @@ const Navigation = () => {
     { id: 'about', label: 'About' },
     { id: 'skills', label: 'Skills' },
     { id: 'projects', label: 'Projects' },
+    { id: 'services', label: 'Services' },
     { id: 'contact', label: 'Contact' },
   ];
 
@@ -51,8 +52,8 @@ const Navigation = () => {
     <>
       {/* Desktop Navigation */}
       <nav className={cn(
-        "fixed top-6 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-300",
-        isVisible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
+        "hidden md:block fixed top-6 left-1/2 transform -translate-x-1/2 z-50 transition-all duration-300",
+        isVisible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0 invisible"
       )}>
         <div className="bg-card/90 backdrop-blur-md border border-border rounded-full px-6 py-3 shadow-card">
           <div className="flex items-center gap-6">
