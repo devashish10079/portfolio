@@ -261,3 +261,10 @@
   0%, 100% { box-shadow: 0 0 5px hsl(var(--primary) / 0.5); }
   50% { box-shadow: 0 0 20px hsl(var(--primary) / 0.8); }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .fade-in { opacity: 1; transform: none; transition: none; }
+  .project-card, .card-glow, .skill-badge { transition: none; }
+  .project-card:hover, .card-glow:hover, .skill-badge:hover { transform: none; }
+}
