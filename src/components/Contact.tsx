@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { Mail, Github, Linkedin, MapPin, Send, Phone } from 'lucide-react';
+import { Mail, Github, Linkedin, MapPin, Send } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -10,6 +10,7 @@ import emailjs from '@emailjs/browser';
 const Contact = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const { toast } = useToast();
+  const [isSending, setIsSending] = useState(false);
   const [formData, setFormData] = useState({
     name: '',
     email: '',
@@ -63,6 +64,12 @@ const Contact = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (isSending) return;
+    if (!formData.name.trim() || !formData.message.trim()) {
+      toast({ title: 'Please enter your name and message.', variant: 'destructive' });
+      return;
+    }
+    setIsSending(true);
     
     try {
       // Initialize EmailJS with your public key
@@ -73,9 +80,9 @@ const Contact = () => {
   'service_gwhuxza',
   'template_8sh2dwm',
   {
-    from_name: formData.name,
-    from_email: formData.email,
-    message: formData.message,
+    from_name: formData.name.trim(),
+    from_email: formData.email.trim(),
+    message: formData.message.trim(),
     to_email: 'devashish10079@gmail.com'
   }
   );
@@ -95,6 +102,8 @@ const Contact = () => {
         description: "Please try again or contact me directly at devashish10079@gmail.com",
         variant: "destructive"
       });
+    } finally {
+      setIsSending(false);
     }
   };
 
@@ -180,7 +189,7 @@ const Contact = () => {
                     <div className="flex items-center gap-3">
                       <div className="w-3 h-3 bg-primary rounded-full animate-pulse"></div>
                       <span className="font-medium text-primary">
-                        Available for internships and collaborations
+                        Open to remote internships and scoped freelance projects
                       </span>
                     </div>
                   </div>
@@ -213,6 +222,8 @@ const Contact = () => {
                         value={formData.name}
                         onChange={handleChange}
                         className="bg-background border-border focus:border-primary"
+                        maxLength={100}
+                        autoComplete="name"
                         placeholder="Enter your name"
                       />
                     </div>
@@ -229,6 +240,8 @@ const Contact = () => {
                         value={formData.email}
                         onChange={handleChange}
                         className="bg-background border-border focus:border-primary"
+                        maxLength={254}
+                        autoComplete="email"
                         placeholder="Enter your email"
                       />
                     </div>
@@ -245,17 +258,20 @@ const Contact = () => {
                         value={formData.message}
                         onChange={handleChange}
                         className="bg-background border-border focus:border-primary resize-none"
-                        placeholder="Tell me about your project, idea, or just say hello!"
+                        maxLength={3000}
+                        placeholder="Tell me about your project, goals and timeline."
                       />
                     </div>
 
                     <Button
                       type="submit"
+                      disabled={isSending}
+                      aria-busy={isSending}
                       size="lg"
                       className="w-full bg-primary hover:bg-primary-glow text-primary-foreground font-medium shadow-glow hover:shadow-neon transition-all duration-300 hover:scale-[1.02]"
                     >
                       <Send className="w-4 h-4 mr-2" />
-                      Send Message
+                      {isSending ? 'Sending…' : 'Send Message'}
                     </Button>
                   </form>
                 </CardContent>
