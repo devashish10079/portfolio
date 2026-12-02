@@ -38,3 +38,11 @@ Deploy the generated `dist` directory to a static hosting provider with SPA rout
 ## Collaboration
 
 Open to discussing remote internships and scoped web development projects. Please include your goals, scope and timeline when reaching out through the portfolio.
+
+## Portfolio features
+
+Services describe scoped offerings; project case studies distinguish personal projects from measured commercial outcomes. The portfolio assistant uses deterministic local rules, not an LLM, and does not transmit or persist visitor questions. Edit its knowledge in `src/lib/portfolio-assistant.ts`.
+
+## Continuous integration
+
+GitHub Actions runs dependency installation, lint, TypeScript checking, assistant tests and a production build on pushes and pull requests. Run locally with `npm ci`, `npm run lint`, `npx tsc --noEmit -p tsconfig.app.json`, `node --experimental-strip-types --test tests/portfolio-assistant.test.mjs` (Node 22), and `npm run build`.
