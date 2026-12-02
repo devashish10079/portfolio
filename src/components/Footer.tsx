@@ -23,7 +23,8 @@ const Footer = () => {
                 variant="ghost"
                 size="icon"
                 className="w-10 h-10 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-300"
-                onClick={() => window.open('https://github.com/devashish10079', '_blank')}
+                aria-label="GitHub profile"
+                onClick={() => window.open('https://github.com/devashish10079', '_blank', 'noopener,noreferrer')}
               >
                 <Github className="w-5 h-5" />
               </Button>
@@ -31,7 +32,8 @@ const Footer = () => {
                 variant="ghost"
                 size="icon"
                 className="w-10 h-10 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-300"
-                onClick={() => window.open('https://linkedin.com/in/devashish-kumar-0a8295253', '_blank')}
+                aria-label="LinkedIn profile"
+                onClick={() => window.open('https://linkedin.com/in/devashish-kumar-0a8295253', '_blank', 'noopener,noreferrer')}
               >
                 <Linkedin className="w-5 h-5" />
               </Button>
@@ -39,7 +41,8 @@ const Footer = () => {
                 variant="ghost"
                 size="icon"
                 className="w-10 h-10 text-muted-foreground hover:text-primary hover:bg-primary/10 transition-all duration-300"
-                onClick={() => window.open('mailto:devashish10079@gmail.com')}
+                aria-label="Send email"
+                onClick={() => window.location.assign('mailto:devashish10079@gmail.com')}
               >
                 <Mail className="w-5 h-5" />
               </Button>
@@ -58,15 +61,7 @@ const Footer = () => {
             </div>
             
             <div className="flex items-center gap-6">
-              <span className="hover:text-primary cursor-pointer transition-colors duration-300">
-                Privacy
-              </span>
-              <span className="hover:text-primary cursor-pointer transition-colors duration-300">
-                Terms
-              </span>
-              <span className="hover:text-primary cursor-pointer transition-colors duration-300">
-                Contact
-              </span>
+              <a href="#contact" className="hover:text-primary transition-colors duration-300">Contact</a>
             </div>
           </div>
         </div>
