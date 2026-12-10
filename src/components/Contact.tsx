@@ -130,7 +130,7 @@ const Contact = () => {
             </p>
           </div>
 
-          <div className="grid lg:grid-cols-2 gap-12">
+          <div className="grid grid-cols-1 gap-12 lg:grid-cols-2">
             {/* Contact Information */}
             <div className="fade-in">
               <Card className="card-glow h-full">
@@ -164,7 +164,7 @@ const Contact = () => {
                             </div>
                             <div>
                               <p className="font-medium text-foreground">{contact.label}</p>
-                              <p className="text-muted-foreground text-sm group-hover:text-primary transition-colors duration-300">
+                              <p className="text-muted-foreground text-sm [overflow-wrap:anywhere] group-hover:text-primary transition-colors duration-300">
                                 {contact.value}
                               </p>
                             </div>
@@ -187,7 +187,7 @@ const Contact = () => {
                   {/* Status */}
                   <div className="mt-8 p-4 bg-primary/10 rounded-lg border border-primary/20">
                     <div className="flex items-center gap-3">
-                      <div className="w-3 h-3 bg-primary rounded-full animate-pulse"></div>
+                      <div className="w-3 h-3 shrink-0 bg-primary rounded-full"></div>
                       <span className="font-medium text-primary">
                         Open to remote internships and scoped freelance projects
                       </span>

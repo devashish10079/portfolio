@@ -5,7 +5,7 @@ import { Input } from '@/components/ui/input';
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import { answerQuestion, type Answer } from '@/lib/portfolio-assistant';
 
-const suggestions = ['What services do you offer?', 'Tell me about TruckMate', 'What is your tech stack?', 'How can I hire you?'];
+const suggestions = ['What services do you offer?', 'Tell me about RepoLens', 'What is your tech stack?', 'How can I hire you?'];
 type Exchange = { question: string; answer: Answer };
 
 export default function PortfolioAssistant() {
