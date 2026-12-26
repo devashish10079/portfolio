@@ -7,12 +7,12 @@ const About = () => {
     {
       icon: Code2,
       title: 'Full-Stack Web',
-      description: 'React, Next.js, TypeScript, Node.js, Express, REST APIs, PostgreSQL and MongoDB.',
+      description: 'End-to-end applications built with React, Next.js, TypeScript, Node.js, and relational/document databases.',
     },
     {
       icon: Brain,
       title: 'Applied AI & Retrieval',
-      description: 'Source-backed RAG pipelines, OCR processing, hybrid BM25/vector search and citations.',
+      description: 'Source-backed RAG pipelines, OCR processing, hybrid BM25/vector search, and page-level citations.',
     },
     {
       icon: GitPullRequest,
@@ -22,7 +22,7 @@ const About = () => {
     {
       icon: ShieldCheck,
       title: 'Testing & CI',
-      description: 'Automated checks with GitHub Actions, Vitest and Playwright browser verification.',
+      description: 'Automated verification with GitHub Actions, Vitest, and Playwright browser checks.',
     },
   ];
 
@@ -38,30 +38,27 @@ const About = () => {
           </div>
 
           <div className="grid lg:grid-cols-2 gap-8 items-start">
-            <div className="space-y-6">
-              <Card className="card-glow rounded-2xl">
-                <CardContent className="p-6 md:p-8 space-y-4">
+            <div className="space-y-5">
+              <Card className="border border-border bg-card/60 rounded-2xl">
+                <CardContent className="p-6 md:p-7 space-y-3.5">
                   <p className="text-base leading-relaxed text-foreground/95">
                     I’m {PROFILE.name}, a B.Tech student in Artificial Intelligence &amp; Machine
                     Learning at {PROFILE.education.institution} (expected graduation{' '}
                     {PROFILE.education.expectedGraduation}).
                   </p>
-                  <p className="text-base leading-relaxed text-muted-foreground">
-                    My work focuses on practical full-stack web applications, source-backed AI
-                    retrieval systems, and contributing fixes, tests, CI improvements, and
-                    documentation to established open-source repositories.
-                  </p>
-                  <p className="text-base leading-relaxed text-muted-foreground">
-                    {PROFILE.availability}.
+                  <p className="text-sm md:text-base leading-relaxed text-muted-foreground">
+                    I focus on practical full-stack web engineering, source-backed AI retrieval
+                    systems, and contributing code fixes, tests, CI workflows, and documentation to
+                    established open-source software.
                   </p>
                 </CardContent>
               </Card>
 
               <div className="grid sm:grid-cols-2 gap-4">
                 {focusAreas.map((item) => (
-                  <Card key={item.title} className="card-glow rounded-2xl">
+                  <Card key={item.title} className="border border-border bg-card/40 rounded-2xl">
                     <CardContent className="p-5">
-                      <item.icon className="w-5 h-5 text-primary mb-2.5" aria-hidden="true" />
+                      <item.icon className="w-5 h-5 text-primary mb-2" aria-hidden="true" />
                       <h3 className="font-semibold text-sm text-foreground mb-1">{item.title}</h3>
                       <p className="text-xs text-muted-foreground leading-relaxed">
                         {item.description}
@@ -72,10 +69,10 @@ const About = () => {
               </div>
             </div>
 
-            <div className="space-y-6" id="education">
-              <Card className="card-glow rounded-2xl">
-                <CardContent className="p-6 md:p-8">
-                  <h3 className="text-lg font-semibold mb-4 text-primary flex items-center gap-2">
+            <div className="space-y-5" id="education">
+              <Card className="border border-border bg-card/60 rounded-2xl scroll-mt-24">
+                <CardContent className="p-6 md:p-7">
+                  <h3 className="text-base font-semibold mb-3 text-primary flex items-center gap-2">
                     <GraduationCap className="w-5 h-5" aria-hidden="true" />
                     Education
                   </h3>
@@ -85,20 +82,26 @@ const About = () => {
                   <p className="text-sm text-muted-foreground mt-1">
                     {PROFILE.education.institution}
                   </p>
-                  <div className="flex flex-wrap gap-2 mt-4">
-                    <span className="skill-badge text-xs">
-                      Expected graduation: {PROFILE.education.expectedGraduation}
-                    </span>
-                    <span className="skill-badge text-xs">
-                      CGPA: {PROFILE.education.cgpa}
-                    </span>
-                  </div>
+                  <dl className="mt-4 pt-4 border-t border-border/80 grid grid-cols-2 gap-4 text-sm">
+                    <div>
+                      <dt className="text-xs text-muted-foreground">Expected graduation</dt>
+                      <dd className="font-semibold text-foreground mt-0.5">
+                        {PROFILE.education.expectedGraduation}
+                      </dd>
+                    </div>
+                    <div>
+                      <dt className="text-xs text-muted-foreground">CGPA</dt>
+                      <dd className="font-semibold text-foreground mt-0.5">
+                        {PROFILE.education.cgpa}
+                      </dd>
+                    </div>
+                  </dl>
                 </CardContent>
               </Card>
 
-              <Card className="card-glow rounded-2xl">
-                <CardContent className="p-6 md:p-8">
-                  <h3 className="text-lg font-semibold mb-3 text-primary flex items-center gap-2">
+              <Card className="border border-border bg-card/60 rounded-2xl">
+                <CardContent className="p-6 md:p-7">
+                  <h3 className="text-base font-semibold mb-2.5 text-primary flex items-center gap-2">
                     <Award className="w-5 h-5" aria-hidden="true" />
                     Certification
                   </h3>

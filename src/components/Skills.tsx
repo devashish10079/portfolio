@@ -26,27 +26,21 @@ const Skills = () => {
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
             {SKILL_GROUPS.map((group) => {
               const Icon = ICONS[group.id] ?? Code2;
               return (
-                <Card key={group.id} className="card-glow h-full rounded-2xl">
-                  <CardHeader className="pb-4">
-                    <CardTitle className="flex items-center gap-3 text-lg">
-                      <div className="bg-primary/10 p-2 rounded-lg">
-                        <Icon className="w-5 h-5 text-primary" aria-hidden="true" />
-                      </div>
+                <Card key={group.id} className="border border-border bg-card/50 rounded-2xl h-full">
+                  <CardHeader className="pb-2">
+                    <CardTitle className="flex items-center gap-3 text-base font-semibold">
+                      <Icon className="w-4 h-4 text-primary" aria-hidden="true" />
                       {group.title}
                     </CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="flex flex-wrap gap-2">
-                      {group.skills.map((skill) => (
-                        <span key={skill} className="skill-badge text-xs">
-                          {skill}
-                        </span>
-                      ))}
-                    </div>
+                    <p className="text-sm text-muted-foreground leading-relaxed">
+                      {group.skills.join(' · ')}
+                    </p>
                   </CardContent>
                 </Card>
               );

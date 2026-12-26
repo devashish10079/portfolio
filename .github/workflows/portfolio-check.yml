@@ -1,13 +1,13 @@
 name: Portfolio validation
 on:
   push:
-    branches: ['redesign/3d-portfolio']
+    branches: ['main', 'feat/**']
   pull_request:
     branches: [main]
 permissions:
   contents: read
 jobs:
-  smoke:
+  validate:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -17,6 +17,9 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: npx tsc --noEmit -p tsconfig.app.json
+      - run: npx eslint src/data/portfolio.ts src/components/OpenSource.tsx src/components/Projects.tsx src/components/About.tsx src/components/Skills.tsx src/components/Contact.tsx src/components/Footer.tsx src/pages/Index.tsx api/portfolio-chat.js
+      - run: node --experimental-strip-types --test tests/portfolio-assistant.test.mjs
       - run: npm run build
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium

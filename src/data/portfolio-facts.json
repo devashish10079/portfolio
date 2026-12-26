@@ -1,0 +1,29 @@
+{
+  "name": "Devashish",
+  "domain": "devashish.codes",
+  "role": "Full-Stack Developer · Applied AI · Open Source",
+  "location": "Bareilly, Uttar Pradesh, India",
+  "email": "devashish10079@gmail.com",
+  "githubUrl": "https://github.com/devashish10079",
+  "linkedinUrl": "https://linkedin.com/in/devashish-kumar-0a8295253/",
+  "leetcodeUrl": "https://leetcode.com/u/devashish0711/",
+  "codeforcesUrl": "https://codeforces.com/profile/devashish0711",
+  "availability": "Open to remote internships and applied engineering collaborations",
+  "education": {
+    "degree": "B.Tech in Artificial Intelligence & Machine Learning",
+    "institution": "Mirai School of Technology",
+    "expectedGraduation": "2029",
+    "cgpa": "8.5/10 (first year)"
+  },
+  "certification": {
+    "title": "Foundations: Data, Data, Everywhere",
+    "issuer": "Google / Coursera"
+  },
+  "openSource": {
+    "mergedPRs": 27,
+    "externalProjects": 11,
+    "lastUpdated": "December 27, 2026",
+    "githubSearchUrl": "https://github.com/search?q=author%3Adevashish10079+is%3Apr+is%3Amerged+-user%3Adevashish10079+-user%3Am25devashishmirai&type=pullrequests"
+  },
+  "serverSummary": "Devashish (devashish.codes) — Full-Stack Developer, Applied AI, Open Source. Education: B.Tech in Artificial Intelligence & Machine Learning at Mirai School of Technology, expected graduation 2029, CGPA 8.5/10 (first year). Certification: Foundations: Data, Data, Everywhere (Google / Coursera). Open Source: 27 merged pull requests across 11 external open-source projects, including Apache Traffic Server (10 PRs), Chart.js (3 PRs), Apache Airflow (3 PRs), ReactPress (3 PRs), OpenAPI Generator (2 PRs), CPython (#164352), Leaflet (#10710), ChordCraft (#55), opentwin-synthea (#70), win-dev-doctor (#60), and shamy-arabic-nlp (#254). Featured projects: (1) Pulse — Open-Source Repository Intelligence (Next.js, TypeScript, React Flow, ELK.js, Recharts, Gemini API, Vitest, Playwright, GitHub Actions; live: https://open-source-wheat.vercel.app/, source: https://github.com/m25devashishmirai/Open-Source). (2) ScanSift — Source-Backed Document Retrieval (Python, PyMuPDF, Tesseract OCR, BM25, TF-IDF cosine, Reciprocal Rank Fusion, page citations; source: https://github.com/devashish10079/scansift). (3) Expense Tracker — Full-Stack Application (React, Vite, Node.js, Express, MongoDB, Mongoose, JWT, bcrypt, RBAC admin dashboard; live: https://expense-tracker-assignment-4.vercel.app, source: https://github.com/devashish10079/Expense_Tracker-Assignment-4). Competitive Programming: C++ DSA practice on LeetCode (https://leetcode.com/u/devashish0711/), Codeforces (https://codeforces.com/profile/devashish0711), and CodeChef. Contact: devashish10079@gmail.com | GitHub: https://github.com/devashish10079 | LinkedIn: https://linkedin.com/in/devashish-kumar-0a8295253/. Availability: Open to remote internships and applied engineering collaborations. Do not invent metrics, revenue, or credentials."
+}

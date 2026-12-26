@@ -1,5 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { ExternalLink, Github, GitMerge, ArrowRight, FileSearch, ShieldCheck, Activity } from 'lucide-react';
+import {
+  ExternalLink,
+  Github,
+  GitMerge,
+  ArrowRight,
+  FileSearch,
+  FileText,
+  Mail,
+} from 'lucide-react';
 import OpenSource from '@/components/OpenSource';
 import About from '@/components/About';
 import Skills from '@/components/Skills';
@@ -8,12 +16,19 @@ import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import {
   buildLocalPortfolioAnswer,
-  OPEN_SOURCE_HIGHLIGHTS,
+  HERO_FEATURED_PRS,
   OPEN_SOURCE_SUMMARY,
   PROFILE,
   PROJECTS,
 } from '@/data/portfolio';
 import './cinematic.css';
+
+const NAV_ITEMS = [
+  { id: 'selected-work', label: 'Work' },
+  { id: 'open-source', label: 'Open Source' },
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+];
 
 function ProjectCardPreview({ index }: { index: number }) {
   const project = PROJECTS[index];
@@ -30,16 +45,110 @@ function ProjectCardPreview({ index }: { index: number }) {
       </div>
     );
   }
-  const Icon = project.id === 'scansift' ? FileSearch : project.id === 'expense-tracker' ? ShieldCheck : Activity;
+  if (project.id === 'scansift') {
+    return (
+      <div className="cin-project-preview" aria-hidden="true">
+        <div className="cin-preview-head">
+          <FileSearch className="w-4 h-4 text-primary" />
+          <span>Local OCR + Hybrid Retrieval</span>
+        </div>
+        <div className="cin-preview-bars">
+          <span>BM25 keyword index</span>
+          <span>Trigram TF-IDF cosine</span>
+          <span>Page-cited excerpt / abstain</span>
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="cin-project-preview" aria-hidden="true">
-      <Icon className="w-7 h-7 text-primary mb-2" />
-      <div className="cin-preview-tags">
-        {project.stack.slice(0, 3).map((t) => (
-          <span key={t}>{t}</span>
-        ))}
+      <div className="cin-preview-head">
+        <GitMerge className="w-4 h-4 text-primary" />
+        <span>JWT Auth + RBAC API</span>
+      </div>
+      <div className="cin-preview-bars">
+        <span>React + Vite client</span>
+        <span>Express + Mongoose CRUD</span>
+        <span>Admin dashboard &amp; ownership</span>
       </div>
     </div>
+  );
+}
+
+function ResumeDialog({ close }: { close: () => void }) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  useEffect(() => {
+    const d = dialog.current;
+    if (!d) return;
+    d.showModal();
+    return () => {
+      if (d.open) d.close();
+    };
+  }, []);
+
+  return (
+    <dialog
+      ref={dialog}
+      className="cin-case"
+      onCancel={(e) => {
+        e.preventDefault();
+        close();
+      }}
+      onClick={(e) => {
+        if (e.target === dialog.current) close();
+      }}
+      aria-labelledby="resume-dialog-title"
+    >
+      <article>
+        <header>
+          <span className="cin-kicker">RÉSUMÉ</span>
+          <button type="button" aria-label="Close résumé dialog" onClick={close}>
+            ×
+          </button>
+        </header>
+        <h2 id="resume-dialog-title">{PROFILE.name}</h2>
+        <p className="cin-case-type">{PROFILE.role}</p>
+        <p>
+          A downloadable PDF résumé has not been published publicly in this repository yet. Below is
+          the verified summary matching my current profile — email me for the latest PDF copy.
+        </p>
+
+        <h3>Education</h3>
+        <p>
+          <strong>{PROFILE.education.degree}</strong> — {PROFILE.education.institution} (expected{' '}
+          {PROFILE.education.expectedGraduation}, CGPA {PROFILE.education.cgpa}).
+        </p>
+
+        <h3>Open Source Snapshot</h3>
+        <p>
+          {OPEN_SOURCE_SUMMARY.mergedPRs} merged pull requests across{' '}
+          {OPEN_SOURCE_SUMMARY.externalProjects} external repositories (CPython, Apache Traffic
+          Server, Chart.js, Leaflet, OpenAPI Generator, ReactPress, Apache Airflow, and 4 more).
+        </p>
+
+        <h3>Featured Work</h3>
+        <ul>
+          {PROJECTS.map((p) => (
+            <li key={p.id}>
+              <strong>{p.shortTitle}</strong> — {p.summary}
+            </li>
+          ))}
+        </ul>
+
+        <div className="cin-actions">
+          <a
+            className="cin-primary inline-flex items-center gap-2"
+            href={`mailto:${PROFILE.email}?subject=R%C3%A9sum%C3%A9%20Request%20-%20Devashish`}
+          >
+            <Mail className="w-4 h-4" aria-hidden="true" />
+            Request PDF via Email
+          </a>
+          <a href="#open-source" onClick={close}>
+            Browse merged PRs ↗
+          </a>
+        </div>
+      </article>
+    </dialog>
   );
 }
 
@@ -104,7 +213,7 @@ function CaseStudy({ index, close }: { index: number; close: () => void }) {
           ))}
         </ul>
         <div className="cin-actions">
-          <a className="cin-primary" href="#projects" onClick={close}>
+          <a className="cin-primary" href={`#${p.sectionId}`} onClick={close}>
             Full case study ↗
           </a>
           {p.links.map((link) => (
@@ -189,6 +298,7 @@ function Chat({ close }: { close: () => void }) {
 
     const controller = new AbortController();
     request.current = controller;
+    const timeoutId = window.setTimeout(() => controller.abort(), 3000);
 
     try {
       const response = await fetch('/api/portfolio-chat', {
@@ -211,13 +321,12 @@ function Chat({ close }: { close: () => void }) {
         setError('Rate limit reached on AI endpoint — showing verified local answer.');
       }
     } catch {
-      if (controller.signal.aborted) return;
       responseMode = 'local';
     } finally {
-      if (!controller.signal.aborted) setBusy(false);
+      window.clearTimeout(timeoutId);
+      setBusy(false);
     }
 
-    if (controller.signal.aborted) return;
     setMode(responseMode);
     setMessages((m) => [
       ...m,
@@ -238,7 +347,7 @@ function Chat({ close }: { close: () => void }) {
           <strong>Dev AI</strong>
           <small>
             {mode === 'ai'
-              ? 'AI-generated from portfolio facts'
+              ? 'AI-generated from verified portfolio facts'
               : 'Local assistant · verified portfolio data'}
           </small>
         </div>
@@ -262,8 +371,8 @@ function Chat({ close }: { close: () => void }) {
 
       <div ref={messageRef} className="cin-messages" aria-live="polite">
         <p>
-          Hi! Ask about my featured projects (Pulse, ScanSift, Expense Tracker), my 27 merged
-          open-source PRs, skills, education, or internship interests.
+          Hi! Ask about Pulse, ScanSift, Expense Tracker, my 27 merged open-source PRs, skills,
+          education, internship availability, or contact info.
         </p>
         {messages.map((m, i) => (
           <div key={i}>
@@ -280,18 +389,22 @@ function Chat({ close }: { close: () => void }) {
           </div>
         ))}
         {busy && <p role="status">Preparing an answer…</p>}
-        {error && <p className="cin-chat-note" role="alert">{error}</p>}
+        {error && (
+          <p className="cin-chat-note" role="alert">
+            {error}
+          </p>
+        )}
       </div>
 
       <div className="cin-prompts">
         {[
           'Tell me about Pulse',
-          'Your open-source PRs',
-          'What is ScanSift?',
-          'Education & CGPA',
           'How can I contact you?',
+          'What is your CGPA?',
+          'What open-source contributions have you made?',
+          'Are you available for internships?',
         ].map((prompt) => (
-          <button key={prompt} type="button" onClick={() => ask(prompt)}>
+          <button key={prompt} type="button" disabled={busy} onClick={() => ask(prompt)}>
             {prompt}
           </button>
         ))}
@@ -311,7 +424,7 @@ function Chat({ close }: { close: () => void }) {
           onChange={(e) => setQ(e.target.value)}
           placeholder="Ask about projects, PRs, skills…"
         />
-        <button type="submit" disabled={busy} aria-label="Send">
+        <button type="submit" disabled={busy} aria-label="Send message">
           ↗
         </button>
       </form>
@@ -321,30 +434,55 @@ function Chat({ close }: { close: () => void }) {
 
 export default function Index() {
   const [chat, setChat] = useState(false);
+  const [resumeOpen, setResumeOpen] = useState(false);
   const [caseIndex, setCaseIndex] = useState<number | null>(null);
   const [active, setActive] = useState(0);
+  const [activeNav, setActiveNav] = useState<string>('');
   const start = useRef(0);
   const dragged = useRef(false);
-  const [paused, setPaused] = useState(
-    () => typeof window !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
-  );
-  const [hover, setHover] = useState(false);
+  const caseTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const resumeTriggerRef = useRef<HTMLButtonElement | null>(null);
+  const chatTriggerRef = useRef<HTMLButtonElement | null>(null);
 
+  // Active navigation indicator via IntersectionObserver
   useEffect(() => {
-    if (
-      paused ||
-      hover ||
-      chat ||
-      caseIndex !== null ||
-      matchMedia('(prefers-reduced-motion: reduce)').matches
-    ) {
-      return;
-    }
-    const timer = window.setInterval(() => setActive((i) => (i + 1) % PROJECTS.length), 6500);
-    return () => clearInterval(timer);
-  }, [paused, hover, chat, caseIndex]);
+    const ids = [...NAV_ITEMS.map((item) => item.id), 'contact'];
+    const sections = ids
+      .map((id) => document.getElementById(id))
+      .filter((el): el is HTMLElement => el !== null);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
+        if (visible[0]?.target.id) {
+          setActiveNav(visible[0].target.id);
+        }
+      },
+      { rootMargin: '-25% 0px -55% 0px', threshold: [0.1, 0.35, 0.6] }
+    );
+
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
 
   const step = (n: number) => setActive((i) => (i + n + PROJECTS.length) % PROJECTS.length);
+
+  const closeCase = () => {
+    setCaseIndex(null);
+    requestAnimationFrame(() => caseTriggerRef.current?.focus());
+  };
+
+  const closeResume = () => {
+    setResumeOpen(false);
+    requestAnimationFrame(() => resumeTriggerRef.current?.focus());
+  };
+
+  const closeChat = () => {
+    setChat(false);
+    requestAnimationFrame(() => chatTriggerRef.current?.focus());
+  };
 
   return (
     <div className="cinematic min-h-screen bg-background">
@@ -361,18 +499,28 @@ export default function Index() {
           {PROFILE.domain}
         </a>
         <div>
-          <a href="#selected-work">Work</a>
-          <a href="#open-source">Open Source</a>
-          <a href="#about">About</a>
-          <a href="#skills">Skills</a>
+          {NAV_ITEMS.map((item) => (
+            <a
+              key={item.id}
+              href={`#${item.id}`}
+              aria-current={activeNav === item.id ? 'location' : undefined}
+              className={activeNav === item.id ? 'is-active' : undefined}
+            >
+              {item.label}
+            </a>
+          ))}
         </div>
-        <a className="cin-primary" href="#contact">
+        <a
+          className="cin-primary"
+          href="#contact"
+          aria-current={activeNav === 'contact' ? 'location' : undefined}
+        >
           Contact ↗
         </a>
       </nav>
 
       <main id="main-content">
-        {/* Typography-first Hero with compact Engineering Overview */}
+        {/* Typography-first Hero with editorial Open Source highlights */}
         <section id="home" className="cin-hero">
           <div className="cin-intro">
             <span className="cin-kicker">MIRAI SCHOOL OF TECHNOLOGY · B.TECH AI/ML ’29</span>
@@ -384,10 +532,17 @@ export default function Index() {
                 View Projects
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </a>
-              <button type="button" onClick={() => setChat(true)}>
-                Ask Dev AI
+              <button
+                ref={resumeTriggerRef}
+                type="button"
+                className="inline-flex items-center gap-2"
+                onClick={() => setResumeOpen(true)}
+              >
+                <FileText className="w-4 h-4" aria-hidden="true" />
+                View Résumé
               </button>
             </div>
+            <p className="cin-availability">{PROFILE.availability}</p>
             <div className="cin-social">
               <a href={PROFILE.githubUrl} target="_blank" rel="noopener noreferrer">
                 <Github className="w-4 h-4" aria-hidden="true" />
@@ -401,11 +556,11 @@ export default function Index() {
             </div>
           </div>
 
-          <aside className="cin-overview" aria-label="Engineering overview">
+          <aside className="cin-overview" aria-label="Open source highlights">
             <div className="cin-overview-head">
-              <span className="cin-kicker">ENGINEERING SNAPSHOT</span>
+              <span className="cin-kicker">OPEN SOURCE RECORD</span>
               <a href="#open-source" className="cin-overview-link">
-                View PRs ↗
+                All 27 PRs ↗
               </a>
             </div>
 
@@ -416,58 +571,43 @@ export default function Index() {
               </div>
               <div className="cin-metric">
                 <strong>{OPEN_SOURCE_SUMMARY.externalProjects}</strong>
-                <span>Open-source projects</span>
-              </div>
-              <div className="cin-metric">
-                <strong>8.5</strong>
-                <span>CGPA / 10 (Y1)</span>
+                <span>External projects</span>
               </div>
             </div>
 
-            <div className="cin-overview-block">
-              <span className="cin-overview-label">Core Specializations</span>
-              <div className="cin-overview-tags">
-                <span>React / Next.js / TypeScript</span>
-                <span>Node.js / Express / APIs</span>
-                <span>Python / RAG / OCR</span>
-                <span>PostgreSQL / MongoDB</span>
-                <span>Vitest / Playwright / CI</span>
-              </div>
-            </div>
-
-            <div className="cin-overview-block">
-              <span className="cin-overview-label flex items-center gap-1.5">
-                <GitMerge className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
-                Selected Upstream Repositories
-              </span>
-              <p className="cin-overview-repos">
-                {OPEN_SOURCE_HIGHLIGHTS.map((h) => h.split(' (')[0]).join(' · ')}
-              </p>
+            <div className="cin-hero-prs">
+              {HERO_FEATURED_PRS.map((pr) => (
+                <a
+                  key={`${pr.repo}-${pr.number}`}
+                  href={pr.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="cin-hero-pr"
+                >
+                  <GitMerge className="w-3.5 h-3.5 text-primary shrink-0 mt-0.5" aria-hidden="true" />
+                  <span className="min-w-0 flex-1">
+                    <strong>
+                      {pr.repoDisplay} <small>#{pr.number}</small>
+                    </strong>
+                    <span className="cin-hero-pr-title">{pr.title}</span>
+                  </span>
+                  <ExternalLink className="w-3.5 h-3.5 shrink-0 opacity-60" aria-hidden="true" />
+                </a>
+              ))}
             </div>
           </aside>
         </section>
 
-        {/* Interactive Project Carousel (synced with PROJECTS) */}
+        {/* Interactive Project Carousel — manual rotation by default */}
         <section id="selected-work" className="cin-work" aria-label="Selected work">
           <div className="cin-work-head">
             <h2>— Selected Work</h2>
-            <button
-              type="button"
-              className="cin-motion-toggle"
-              onClick={() => setPaused((p) => !p)}
-              aria-pressed={paused}
-            >
-              {paused ? 'Play carousel' : 'Pause carousel'}
-            </button>
+            <span className="text-xs text-muted-foreground">
+              {active + 1} / {PROJECTS.length}
+            </span>
           </div>
           <div
             className="cin-carousel"
-            onMouseEnter={() => setHover(true)}
-            onMouseLeave={() => setHover(false)}
-            onFocusCapture={() => setHover(true)}
-            onBlurCapture={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node)) setHover(false);
-            }}
             onPointerDown={(e) => {
               start.current = e.clientX;
               dragged.current = false;
@@ -493,24 +633,42 @@ export default function Index() {
                 const idx = (active + i) % PROJECTS.length;
                 const p = PROJECTS[idx];
                 return (
-                  <button
+                  <article
                     key={p.id}
-                    type="button"
                     className={'cin-project ' + (i === 0 ? 'featured' : '')}
-                    onClick={() => {
-                      if (dragged.current) {
-                        dragged.current = false;
-                        return;
-                      }
-                      setCaseIndex(idx);
-                    }}
                   >
-                    <ProjectCardPreview index={idx} />
-                    <div className="cin-project-info">
-                      <strong>{p.shortTitle}</strong>
-                      <small>{p.type}</small>
+                    <button
+                      type="button"
+                      className="cin-project-trigger"
+                      aria-label={`Open ${p.shortTitle} case study`}
+                      onClick={(e) => {
+                        if (dragged.current) {
+                          dragged.current = false;
+                          return;
+                        }
+                        caseTriggerRef.current = e.currentTarget;
+                        setCaseIndex(idx);
+                      }}
+                    >
+                      <ProjectCardPreview index={idx} />
+                      <div className="cin-project-info">
+                        <strong>{p.shortTitle}</strong>
+                        <small>{p.type}</small>
+                      </div>
+                    </button>
+                    <div className="cin-project-links">
+                      {p.links.map((link) => (
+                        <a
+                          key={link.url}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                        >
+                          {link.label} ↗
+                        </a>
+                      ))}
                     </div>
-                  </button>
+                  </article>
                 );
               })}
             </div>
@@ -540,12 +698,15 @@ export default function Index() {
 
       <Footer />
 
-      {caseIndex !== null && <CaseStudy index={caseIndex} close={() => setCaseIndex(null)} />}
+      {resumeOpen && <ResumeDialog close={closeResume} />}
+      {caseIndex !== null && <CaseStudy index={caseIndex} close={closeCase} />}
       {chat ? (
-        <Chat close={() => setChat(false)} />
+        <Chat close={closeChat} />
       ) : (
         <button
+          ref={chatTriggerRef}
           type="button"
+          aria-label="Open portfolio assistant"
           className="cin-launch cin-primary"
           onClick={() => setChat(true)}
         >

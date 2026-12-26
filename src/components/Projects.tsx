@@ -1,5 +1,4 @@
-import { ExternalLink, Github, Binary, ArrowUpRight } from 'lucide-react';
-import { Card, CardContent } from '@/components/ui/card';
+import { ExternalLink, Github, Binary, ArrowUpRight, ChevronDown } from 'lucide-react';
 import { COMPETITIVE_PROGRAMMING, PROJECTS } from '@/data/portfolio';
 
 const Projects = () => {
@@ -7,7 +6,7 @@ const Projects = () => {
     <section id="projects" className="py-20 bg-card/40">
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
-          <div className="mb-14">
+          <div className="mb-12">
             <span className="cin-kicker block mb-3">CASE STUDIES</span>
             <h2 className="text-3xl md:text-5xl font-bold text-gradient tracking-tight">
               Featured Projects
@@ -21,85 +20,85 @@ const Projects = () => {
             {PROJECTS.map((project, index) => (
               <article
                 key={project.id}
-                className="project-card overflow-hidden border border-border rounded-2xl bg-card/60"
+                id={project.sectionId}
+                className="scroll-mt-24 border border-border rounded-2xl bg-card/60 overflow-hidden transition-colors hover:border-primary/40"
               >
-                <div className={project.image ? 'grid lg:grid-cols-[1.05fr_1fr]' : ''}>
+                <div
+                  className={
+                    project.image
+                      ? 'grid lg:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)] items-start'
+                      : ''
+                  }
+                >
                   {project.image && (
-                    <div className="relative bg-background/60 border-b lg:border-b-0 lg:border-r border-border flex items-center justify-center p-4 md:p-6">
-                      <img
-                        src={project.image}
-                        alt={project.imageAlt ?? project.title}
-                        loading="lazy"
-                        width={1280}
-                        height={720}
-                        className="w-full h-auto rounded-xl border border-border/80 object-cover"
-                      />
-                    </div>
+                    <figure className="p-5 md:p-7 pb-0 lg:pb-7 lg:pr-0">
+                      <div className="rounded-xl overflow-hidden border border-border bg-background">
+                        <img
+                          src={project.image}
+                          alt={project.imageAlt ?? project.title}
+                          loading="lazy"
+                          width={1280}
+                          height={720}
+                          className="w-full h-auto block object-cover aspect-[16/9]"
+                        />
+                      </div>
+                      {project.imageCaption && (
+                        <figcaption className="text-xs text-muted-foreground mt-2.5">
+                          {project.imageCaption}
+                        </figcaption>
+                      )}
+                    </figure>
                   )}
 
-                  <div className="p-6 md:p-8 flex flex-col gap-5">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div>
-                        <span className="text-xs font-mono text-primary">
-                          0{index + 1} · {project.type}
-                        </span>
-                        <h3 className="text-2xl md:text-3xl font-bold text-foreground mt-1 tracking-tight">
-                          {project.title}
-                        </h3>
-                      </div>
+                  <div className="p-6 md:p-8 flex flex-col gap-4">
+                    <div>
+                      <span className="text-xs font-mono text-primary">
+                        0{index + 1} · {project.type}
+                      </span>
+                      <h3 className="text-2xl md:text-3xl font-bold text-foreground mt-1 tracking-tight">
+                        {project.title}
+                      </h3>
                     </div>
 
                     <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
                       {project.summary}
                     </p>
 
-                    <div className="grid sm:grid-cols-2 gap-3 text-sm">
-                      <div className="rounded-xl border border-border/80 bg-background/40 p-3.5">
-                        <h4 className="font-semibold text-foreground mb-1 text-xs uppercase tracking-wider text-primary">
-                          Problem
-                        </h4>
-                        <p className="text-muted-foreground leading-relaxed text-xs md:text-sm">
-                          {project.caseStudy.problem}
-                        </p>
-                      </div>
-                      <div className="rounded-xl border border-border/80 bg-background/40 p-3.5">
-                        <h4 className="font-semibold text-foreground mb-1 text-xs uppercase tracking-wider text-primary">
-                          Implementation
-                        </h4>
-                        <p className="text-muted-foreground leading-relaxed text-xs md:text-sm">
+                    <div className="text-xs md:text-sm text-foreground/85 border-l-2 border-primary/60 pl-4 py-0.5 space-y-1">
+                      <p>
+                        <strong className="text-foreground">Problem:</strong>{' '}
+                        <span className="text-muted-foreground">{project.caseStudy.problem}</span>
+                      </p>
+                      <p>
+                        <strong className="text-foreground">Outcome:</strong>{' '}
+                        <span className="text-muted-foreground">{project.caseStudy.outcomes}</span>
+                      </p>
+                    </div>
+
+                    <details className="group rounded-xl border border-border/80 bg-background/40 px-4 py-3 text-sm">
+                      <summary className="cursor-pointer list-none flex items-center justify-between gap-2 font-medium text-foreground">
+                        <span>Implementation &amp; technical challenges</span>
+                        <ChevronDown
+                          className="w-4 h-4 text-muted-foreground transition-transform group-open:rotate-180"
+                          aria-hidden="true"
+                        />
+                      </summary>
+                      <div className="mt-3 pt-3 border-t border-border/70 space-y-2.5 text-xs md:text-sm text-muted-foreground leading-relaxed">
+                        <p>
+                          <strong className="text-foreground">Implementation:</strong>{' '}
                           {project.caseStudy.implementation}
                         </p>
-                      </div>
-                      <div className="rounded-xl border border-border/80 bg-background/40 p-3.5">
-                        <h4 className="font-semibold text-foreground mb-1 text-xs uppercase tracking-wider text-primary">
-                          Technical Challenges
-                        </h4>
-                        <p className="text-muted-foreground leading-relaxed text-xs md:text-sm">
+                        <p>
+                          <strong className="text-foreground">Technical challenges:</strong>{' '}
                           {project.caseStudy.challenges}
                         </p>
-                      </div>
-                      <div className="rounded-xl border border-border/80 bg-background/40 p-3.5">
-                        <h4 className="font-semibold text-foreground mb-1 text-xs uppercase tracking-wider text-primary">
-                          Outcomes &amp; Verification
-                        </h4>
-                        <p className="text-muted-foreground leading-relaxed text-xs md:text-sm">
-                          {project.caseStudy.outcomes}
+                        <p className="text-xs font-mono text-primary/90 pt-1">
+                          {project.stack.join(' · ')}
                         </p>
                       </div>
-                    </div>
+                    </details>
 
-                    <div className="flex flex-wrap gap-2">
-                      {project.stack.map((tech) => (
-                        <span
-                          key={tech}
-                          className="text-xs px-2.5 py-1 rounded-full border border-border text-muted-foreground"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-
-                    <div className="flex flex-wrap items-center gap-3 pt-1 mt-auto">
+                    <div className="flex flex-wrap items-center gap-3 pt-1">
                       {project.links.map((link) => (
                         <a
                           key={link.url}
@@ -113,9 +112,9 @@ const Projects = () => {
                           }
                         >
                           {link.type === 'github' ? (
-                            <Github className="w-4 h-4" />
+                            <Github className="w-4 h-4" aria-hidden="true" />
                           ) : (
-                            <ExternalLink className="w-4 h-4" />
+                            <ExternalLink className="w-4 h-4" aria-hidden="true" />
                           )}
                           {link.label}
                         </a>
@@ -128,43 +127,46 @@ const Projects = () => {
           </div>
 
           {/* Dedicated compact Competitive Programming section */}
-          <div id="competitive-programming" className="mt-12 scroll-mt-24">
-            <Card className="border border-border bg-card/40 rounded-2xl">
-              <CardContent className="p-6 md:p-7 flex flex-col md:flex-row md:items-center gap-5 justify-between">
-                <div className="flex items-start gap-4">
-                  <div className="bg-primary/10 p-3 rounded-xl shrink-0">
-                    <Binary className="w-5 h-5 text-primary" aria-hidden="true" />
-                  </div>
-                  <div>
-                    <h3 className="text-lg font-semibold text-foreground">
-                      {COMPETITIVE_PROGRAMMING.title}
-                    </h3>
-                    <p className="text-sm text-muted-foreground mt-1 max-w-2xl leading-relaxed">
-                      {COMPETITIVE_PROGRAMMING.summary}
-                    </p>
-                    <div className="flex flex-wrap gap-2 mt-3">
-                      {COMPETITIVE_PROGRAMMING.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="text-xs px-2.5 py-0.5 rounded-full border border-border text-muted-foreground"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-                <a
-                  href={COMPETITIVE_PROGRAMMING.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline shrink-0"
-                >
-                  GitHub profile
-                  <ArrowUpRight className="w-4 h-4" />
-                </a>
-              </CardContent>
-            </Card>
+          <div
+            id="competitive-programming"
+            className="mt-10 scroll-mt-24 rounded-2xl border border-border bg-background/40 p-6 md:p-7 flex flex-col md:flex-row md:items-center gap-5 justify-between"
+          >
+            <div className="flex items-start gap-4">
+              <div className="bg-primary/10 p-2.5 rounded-xl shrink-0">
+                <Binary className="w-5 h-5 text-primary" aria-hidden="true" />
+              </div>
+              <div>
+                <h3 className="text-base md:text-lg font-semibold text-foreground">
+                  {COMPETITIVE_PROGRAMMING.title}
+                </h3>
+                <p className="text-sm text-muted-foreground mt-1 max-w-2xl leading-relaxed">
+                  {COMPETITIVE_PROGRAMMING.summary}
+                </p>
+              </div>
+            </div>
+            <div className="flex flex-wrap items-center gap-3 shrink-0">
+              {COMPETITIVE_PROGRAMMING.profiles.map((profile) =>
+                profile.url ? (
+                  <a
+                    key={profile.label}
+                    href={profile.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 rounded-full border border-border px-4 py-1.5 text-xs font-medium text-foreground hover:border-primary hover:text-primary transition-colors"
+                  >
+                    {profile.label}
+                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  </a>
+                ) : (
+                  <span
+                    key={profile.label}
+                    className="text-xs text-muted-foreground px-3 py-1.5 rounded-full border border-border/60"
+                  >
+                    {profile.label}
+                  </span>
+                )
+              )}
+            </div>
           </div>
         </div>
       </div>

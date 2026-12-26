@@ -115,6 +115,11 @@
   background: #171413cc;
 }
 
+.cin-nav a.is-active {
+  color: #ffb38c;
+  font-weight: 600;
+}
+
 .cin-nav a:hover {
   color: #ffb38c;
 }
@@ -215,6 +220,12 @@
   background: #ffb38c14;
 }
 
+.cin-availability {
+  font-size: 13px !important;
+  color: #dfb49d !important;
+  margin: 16px 0 0 !important;
+}
+
 .cin-social {
   display: flex;
   gap: 20px;
@@ -266,10 +277,55 @@
 
 .cin-metrics {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  padding-bottom: 18px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  padding-bottom: 16px;
   border-bottom: 1px solid #ffffff14;
+}
+
+.cin-hero-prs {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cin-hero-pr {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid #ffffff14;
+  background: #ffffff05;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.cin-hero-pr:hover {
+  border-color: #ffb38c77;
+  background: #ffb38c0c;
+}
+
+.cin-hero-pr strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #f6e9df;
+}
+
+.cin-hero-pr small {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 11px;
+  font-weight: 400;
+  color: #dfb49d;
+  margin-left: 4px;
+}
+
+.cin-hero-pr-title {
+  display: block;
+  font-size: 12px;
+  color: #cbb8ac;
+  line-height: 1.4;
+  margin-top: 2px;
 }
 
 .cin-metric strong {
@@ -457,6 +513,58 @@
   background: #ffb38c10;
   padding: 3px 8px;
   border-radius: 999px;
+}
+
+.cin-project-trigger {
+  width: 100%;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cin-project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding-top: 8px;
+  border-top: 1px solid #ffffff12;
+  font-size: 12px;
+}
+
+.cin-project-links a {
+  color: #ffb38c;
+  font-weight: 500;
+}
+
+.cin-project-links a:hover {
+  text-decoration: underline;
+}
+
+.cin-preview-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #f6e9df;
+  margin-bottom: 10px;
+}
+
+.cin-preview-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+}
+
+.cin-preview-bars span {
+  font-size: 11px;
+  color: #d8c7bc;
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 1px solid #ffffff14;
+  background: #ffffff05;
 }
 
 .cin-project-info strong {
@@ -872,8 +980,8 @@
   }
 
   .cin-metrics {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 8px;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
   }
 
   .cin-metric strong {
