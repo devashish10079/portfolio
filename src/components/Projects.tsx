@@ -1,281 +1,168 @@
-import { useEffect, useRef } from 'react';
-import { ExternalLink, Github, Truck, Store, Rocket, Binary } from 'lucide-react';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-
-type ProjectLink = { label: string; url: string; type: 'live' | 'github' };
+import { ExternalLink, Github, Binary, ArrowUpRight } from 'lucide-react';
+import { Card, CardContent } from '@/components/ui/card';
+import { COMPETITIVE_PROGRAMMING, PROJECTS } from '@/data/portfolio';
 
 const Projects = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    const elements = sectionRef.current?.querySelectorAll('.fade-in');
-    elements?.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
-
-  const featured = {
-    title: 'TruckMate',
-    subtitle: 'Full-Stack Logistics Platform',
-    summary:
-      'A logistics platform for truck owners and drivers to manage trips, expenses, fleet data and GPS-based tracking.',
-    technologies: [
-      'Next.js',
-      'TypeScript',
-      'Supabase',
-      'PostgreSQL',
-      'Android',
-      'Jetpack Compose',
-      'AI-Assisted Development',
-    ],
-    coreStack: ['Next.js + TypeScript', 'Supabase / PostgreSQL', 'Android / Jetpack Compose'],
-    features: [
-      'Built and iteratively developed a logistics platform for truck owners and drivers to manage trips, expenses, fleet data, and GPS-based tracking.',
-      'Designed role-based workflows covering fleet management, truck-driver assignment, trip management, expense tracking, and location updates.',
-      'Integrated Supabase/PostgreSQL authentication and Row Level Security (RLS) for role-specific access to operational data.',
-      'Developed and tested an owner-facing web application alongside a dedicated Android driver application.',
-    ],
-    icon: Truck,
-    links: [] as ProjectLink[],
-  };
-
-  const projects = [
-    {
-      title: 'Mobile Store Management System',
-      subtitle: 'Backend / Full-Stack Application',
-      summary:
-        'A store management application with an MVC-oriented backend and server-side rendered views.',
-      technologies: ['Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'EJS'],
-      features: [
-        'Developed a full-stack store management application using an MVC-oriented backend structure.',
-        'Implemented CRUD workflows, MongoDB persistence, Mongoose models, Express routes, and server-side rendered EJS views.',
-        'Built backend functionality for managing store data through structured routes and database operations.',
-      ],
-      icon: Store,
-      links: [] as ProjectLink[],
-    },
-    {
-      title: 'AI Journey',
-      subtitle: 'Personal AI/ML Learning Platform',
-      summary:
-        'A responsive platform documenting and presenting my ongoing AI/ML learning journey.',
-      technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Vercel'],
-      features: [
-        'Built and deployed a responsive personal AI/ML learning platform using a component-based React and TypeScript architecture.',
-        'Created reusable UI components and structured the application for documenting and presenting an ongoing technical learning journey.',
-      ],
-      icon: Rocket,
-      links: [
-        {
-          label: 'View Project',
-          url: 'https://devashish-ai-journey.lovable.app',
-          type: 'live' as const,
-        },
-      ],
-    },
-  ];
-
-  const dsa = {
-    title: 'DSA & Competitive Programming',
-    subtitle: 'Coding & Algorithm Journey',
-    summary:
-      'An ongoing practice track rather than a product — dedicated repositories for algorithms and contest problem solving.',
-    technologies: ['C++', 'Data Structures & Algorithms', 'CodeChef', 'Codeforces'],
-    features: [
-      'Maintained dedicated repositories for DSA practice and competitive programming.',
-      'Covers algorithms, problem solving, and contest-based practice.',
-    ],
-    icon: Binary,
-    links: [
-      { label: 'GitHub', url: 'https://github.com/devashish10079', type: 'github' as const },
-    ],
-  };
-
-  const renderLinks = (links: ProjectLink[]) =>
-    links.length > 0 && (
-      <div className="flex flex-wrap gap-3 pt-2">
-        {links.map((link) => (
-          <a key={link.url} href={link.url} target="_blank" rel="noopener noreferrer">
-            <Button
-              variant="outline"
-              size="sm"
-              className="border-primary text-primary hover:bg-primary hover:text-primary-foreground"
-            >
-              {link.type === 'github' ? (
-                <Github className="w-4 h-4 mr-2" />
-              ) : (
-                <ExternalLink className="w-4 h-4 mr-2" />
-              )}
-              {link.label}
-            </Button>
-          </a>
-        ))}
-      </div>
-    );
-
   return (
-    <section ref={sectionRef} id="projects" className="py-20 bg-card/50">
+    <section id="projects" className="py-20 bg-card/40">
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-16 fade-in">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gradient">Projects</h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-primary to-primary-glow mx-auto mb-8"></div>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Full-stack, backend, mobile and algorithmic work built while studying AI &amp; ML
+          <div className="mb-14">
+            <span className="cin-kicker block mb-3">CASE STUDIES</span>
+            <h2 className="text-3xl md:text-5xl font-bold text-gradient tracking-tight">
+              Featured Projects
+            </h2>
+            <p className="text-muted-foreground mt-3 max-w-2xl leading-relaxed">
+              Full-stack web applications and source-backed AI systems verified directly against their public repositories.
             </p>
           </div>
 
-          {/* Featured Project */}
-          <div className="mb-12 fade-in">
-            <Card className="project-card border-2 border-primary/40 shadow-glow">
-              <CardHeader>
-                <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
-                  <div className="flex items-center gap-4">
-                    <div className="bg-primary/10 p-3 rounded-lg shrink-0">
-                      <featured.icon className="w-8 h-8 text-primary" />
+          <div className="space-y-8">
+            {PROJECTS.map((project, index) => (
+              <article
+                key={project.id}
+                className="project-card overflow-hidden border border-border rounded-2xl bg-card/60"
+              >
+                <div className={project.image ? 'grid lg:grid-cols-[1.05fr_1fr]' : ''}>
+                  {project.image && (
+                    <div className="relative bg-background/60 border-b lg:border-b-0 lg:border-r border-border flex items-center justify-center p-4 md:p-6">
+                      <img
+                        src={project.image}
+                        alt={project.imageAlt ?? project.title}
+                        loading="lazy"
+                        width={1280}
+                        height={720}
+                        className="w-full h-auto rounded-xl border border-border/80 object-cover"
+                      />
                     </div>
-                    <div>
-                      <CardTitle className="text-2xl md:text-3xl text-foreground break-words">
-                        {featured.title}
-                      </CardTitle>
-                      <p className="text-base md:text-lg text-primary font-medium">
-                        {featured.subtitle}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="skill-badge text-xs self-start">Featured Project</span>
-                </div>
-              </CardHeader>
-              <CardContent className="space-y-6">
-                <p className="text-muted-foreground leading-relaxed text-base md:text-lg">
-                  {featured.summary}
-                </p>
+                  )}
 
-                <div className="grid sm:grid-cols-3 gap-3">
-                  {featured.coreStack.map((item) => (
-                    <div
-                      key={item}
-                      className="rounded-lg border border-primary/30 bg-primary/5 p-3 text-center text-sm font-medium text-primary"
-                    >
-                      {item}
-                    </div>
-                  ))}
-                </div>
-
-                <div>
-                  <h4 className="font-semibold text-foreground mb-3">Key Contributions</h4>
-                  <ul className="space-y-2">
-                    {featured.features.map((feature) => (
-                      <li key={feature} className="flex gap-3 text-sm md:text-base text-muted-foreground">
-                        <span className="mt-2 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                        <span>{feature}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div className="flex flex-wrap gap-2">
-                  {featured.technologies.map((tech) => (
-                    <span key={tech} className="skill-badge text-xs md:text-sm">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                {renderLinks(featured.links)}
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Other Projects */}
-          <div className="grid md:grid-cols-2 gap-6 mb-12">
-            {projects.map((project) => (
-              <div key={project.title} className="fade-in">
-                <Card className="project-card h-full group">
-                  <CardHeader>
-                    <div className="flex items-start gap-4">
-                      <div className="bg-primary/10 p-3 rounded-lg shrink-0 group-hover:bg-primary/20 transition-colors duration-300">
-                        <project.icon className="w-6 h-6 text-primary" />
-                      </div>
+                  <div className="p-6 md:p-8 flex flex-col gap-5">
+                    <div className="flex flex-wrap items-start justify-between gap-3">
                       <div>
-                        <CardTitle className="text-xl text-foreground break-words">
+                        <span className="text-xs font-mono text-primary">
+                          0{index + 1} · {project.type}
+                        </span>
+                        <h3 className="text-2xl md:text-3xl font-bold text-foreground mt-1 tracking-tight">
                           {project.title}
-                        </CardTitle>
-                        <p className="text-sm text-primary font-medium">{project.subtitle}</p>
+                        </h3>
                       </div>
                     </div>
-                  </CardHeader>
-                  <CardContent className="space-y-4">
-                    <p className="text-muted-foreground text-sm md:text-base leading-relaxed">
+
+                    <p className="text-sm md:text-base text-muted-foreground leading-relaxed">
                       {project.summary}
                     </p>
-                    <ul className="space-y-2">
-                      {project.features.map((feature) => (
-                        <li key={feature} className="flex gap-3 text-sm text-muted-foreground">
-                          <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
+
+                    <div className="grid sm:grid-cols-2 gap-3 text-sm">
+                      <div className="rounded-xl border border-border/80 bg-background/40 p-3.5">
+                        <h4 className="font-semibold text-foreground mb-1 text-xs uppercase tracking-wider text-primary">
+                          Problem
+                        </h4>
+                        <p className="text-muted-foreground leading-relaxed text-xs md:text-sm">
+                          {project.caseStudy.problem}
+                        </p>
+                      </div>
+                      <div className="rounded-xl border border-border/80 bg-background/40 p-3.5">
+                        <h4 className="font-semibold text-foreground mb-1 text-xs uppercase tracking-wider text-primary">
+                          Implementation
+                        </h4>
+                        <p className="text-muted-foreground leading-relaxed text-xs md:text-sm">
+                          {project.caseStudy.implementation}
+                        </p>
+                      </div>
+                      <div className="rounded-xl border border-border/80 bg-background/40 p-3.5">
+                        <h4 className="font-semibold text-foreground mb-1 text-xs uppercase tracking-wider text-primary">
+                          Technical Challenges
+                        </h4>
+                        <p className="text-muted-foreground leading-relaxed text-xs md:text-sm">
+                          {project.caseStudy.challenges}
+                        </p>
+                      </div>
+                      <div className="rounded-xl border border-border/80 bg-background/40 p-3.5">
+                        <h4 className="font-semibold text-foreground mb-1 text-xs uppercase tracking-wider text-primary">
+                          Outcomes &amp; Verification
+                        </h4>
+                        <p className="text-muted-foreground leading-relaxed text-xs md:text-sm">
+                          {project.caseStudy.outcomes}
+                        </p>
+                      </div>
+                    </div>
+
                     <div className="flex flex-wrap gap-2">
-                      {project.technologies.map((tech) => (
-                        <span key={tech} className="skill-badge text-xs">
+                      {project.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="text-xs px-2.5 py-1 rounded-full border border-border text-muted-foreground"
+                        >
                           {tech}
                         </span>
                       ))}
                     </div>
-                    {renderLinks(project.links)}
-                  </CardContent>
-                </Card>
-              </div>
+
+                    <div className="flex flex-wrap items-center gap-3 pt-1 mt-auto">
+                      {project.links.map((link) => (
+                        <a
+                          key={link.url}
+                          href={link.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={
+                            link.type === 'live'
+                              ? 'cin-primary inline-flex items-center gap-2 text-sm !py-2.5 !px-5'
+                              : 'inline-flex items-center gap-2 rounded-full border border-border px-5 py-2 text-sm font-medium text-foreground hover:border-primary hover:text-primary transition-colors'
+                          }
+                        >
+                          {link.type === 'github' ? (
+                            <Github className="w-4 h-4" />
+                          ) : (
+                            <ExternalLink className="w-4 h-4" />
+                          )}
+                          {link.label}
+                        </a>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </article>
             ))}
           </div>
 
-          {/* DSA journey */}
-          <div className="fade-in">
-            <Card className="card-glow">
-              <CardContent className="p-6 md:p-8">
-                <div className="flex flex-col md:flex-row gap-6 md:items-center">
-                  <div className="bg-primary/10 p-4 rounded-lg self-start">
-                    <dsa.icon className="w-8 h-8 text-primary" />
+          {/* Dedicated compact Competitive Programming section */}
+          <div id="competitive-programming" className="mt-12 scroll-mt-24">
+            <Card className="border border-border bg-card/40 rounded-2xl">
+              <CardContent className="p-6 md:p-7 flex flex-col md:flex-row md:items-center gap-5 justify-between">
+                <div className="flex items-start gap-4">
+                  <div className="bg-primary/10 p-3 rounded-xl shrink-0">
+                    <Binary className="w-5 h-5 text-primary" aria-hidden="true" />
                   </div>
-                  <div className="flex-1 space-y-4">
-                    <div>
-                      <h3 className="text-xl md:text-2xl font-bold text-foreground">{dsa.title}</h3>
-                      <p className="text-sm text-primary font-medium">{dsa.subtitle}</p>
-                    </div>
-                    <p className="text-muted-foreground text-sm md:text-base">{dsa.summary}</p>
-                    <ul className="space-y-2">
-                      {dsa.features.map((feature) => (
-                        <li key={feature} className="flex gap-3 text-sm text-muted-foreground">
-                          <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-primary shrink-0" />
-                          <span>{feature}</span>
-                        </li>
-                      ))}
-                    </ul>
-                    <div className="flex flex-wrap gap-2">
-                      {dsa.technologies.map((tech) => (
-                        <span key={tech} className="skill-badge text-xs">
-                          {tech}
+                  <div>
+                    <h3 className="text-lg font-semibold text-foreground">
+                      {COMPETITIVE_PROGRAMMING.title}
+                    </h3>
+                    <p className="text-sm text-muted-foreground mt-1 max-w-2xl leading-relaxed">
+                      {COMPETITIVE_PROGRAMMING.summary}
+                    </p>
+                    <div className="flex flex-wrap gap-2 mt-3">
+                      {COMPETITIVE_PROGRAMMING.tags.map((tag) => (
+                        <span
+                          key={tag}
+                          className="text-xs px-2.5 py-0.5 rounded-full border border-border text-muted-foreground"
+                        >
+                          {tag}
                         </span>
                       ))}
                     </div>
-                    {renderLinks(dsa.links)}
                   </div>
                 </div>
+                <a
+                  href={COMPETITIVE_PROGRAMMING.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 text-sm font-medium text-primary hover:underline shrink-0"
+                >
+                  GitHub profile
+                  <ArrowUpRight className="w-4 h-4" />
+                </a>
               </CardContent>
             </Card>
           </div>

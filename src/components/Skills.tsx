@@ -1,77 +1,40 @@
-import { useEffect, useRef } from 'react';
-import { Code, Globe, Database, Smartphone, Cpu } from 'lucide-react';
+import { Code2, Cpu, Database, Globe, Server, TestTube2 } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { SKILL_GROUPS } from '@/data/portfolio';
+
+const ICONS: Record<string, typeof Code2> = {
+  frontend: Globe,
+  backend: Server,
+  ai: Cpu,
+  databases: Database,
+  testing: TestTube2,
+  foundations: Code2,
+};
 
 const Skills = () => {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      },
-      { threshold: 0.1 }
-    );
-
-    const elements = sectionRef.current?.querySelectorAll('.fade-in');
-    elements?.forEach((el) => observer.observe(el));
-
-    return () => observer.disconnect();
-  }, []);
-
-  const skillGroups = [
-    {
-      title: 'Languages',
-      icon: Code,
-      skills: ['C++', 'Python', 'JavaScript', 'TypeScript', 'Kotlin', 'Java', 'HTML', 'CSS'],
-    },
-    {
-      title: 'Web & Backend',
-      icon: Globe,
-      skills: ['Next.js', 'React', 'Node.js', 'Express.js', 'EJS', 'REST APIs'],
-    },
-    {
-      title: 'Databases & Cloud',
-      icon: Database,
-      skills: ['PostgreSQL', 'Supabase', 'MongoDB'],
-    },
-    {
-      title: 'Mobile',
-      icon: Smartphone,
-      skills: ['Android', 'Jetpack Compose'],
-    },
-    {
-      title: 'Core',
-      icon: Cpu,
-      skills: ['Data Structures & Algorithms', 'Object-Oriented Programming', 'Git', 'GitHub'],
-    },
-  ];
-
   return (
-    <section ref={sectionRef} id="skills" className="py-20">
+    <section id="skills" className="py-20">
       <div className="container mx-auto px-6">
         <div className="max-w-6xl mx-auto">
-          {/* Section Header */}
-          <div className="text-center mb-16 fade-in">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-gradient">Technical Skills</h2>
-            <div className="w-20 h-1 bg-gradient-to-r from-primary to-primary-glow mx-auto mb-8"></div>
-            <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-              Technologies I use across web, backend, mobile and algorithmic work
+          <div className="mb-12">
+            <span className="cin-kicker block mb-3">CAPABILITIES</span>
+            <h2 className="text-3xl md:text-5xl font-bold text-gradient tracking-tight">
+              Technical Skills
+            </h2>
+            <p className="text-muted-foreground mt-3 max-w-2xl leading-relaxed">
+              Core tools I use across full-stack engineering, applied AI retrieval, databases, and automated testing.
             </p>
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {skillGroups.map((group, index) => (
-              <div key={index} className="fade-in">
-                <Card className="card-glow h-full group">
-                  <CardHeader>
-                    <CardTitle className="flex items-center gap-3 text-xl">
-                      <div className="bg-primary/10 p-2 rounded-lg group-hover:bg-primary/20 transition-colors duration-300">
-                        <group.icon className="w-5 h-5 text-primary" />
+            {SKILL_GROUPS.map((group) => {
+              const Icon = ICONS[group.id] ?? Code2;
+              return (
+                <Card key={group.id} className="card-glow h-full rounded-2xl">
+                  <CardHeader className="pb-4">
+                    <CardTitle className="flex items-center gap-3 text-lg">
+                      <div className="bg-primary/10 p-2 rounded-lg">
+                        <Icon className="w-5 h-5 text-primary" aria-hidden="true" />
                       </div>
                       {group.title}
                     </CardTitle>
@@ -79,15 +42,15 @@ const Skills = () => {
                   <CardContent>
                     <div className="flex flex-wrap gap-2">
                       {group.skills.map((skill) => (
-                        <span key={skill} className="skill-badge text-xs md:text-sm">
+                        <span key={skill} className="skill-badge text-xs">
                           {skill}
                         </span>
                       ))}
                     </div>
                   </CardContent>
                 </Card>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>
